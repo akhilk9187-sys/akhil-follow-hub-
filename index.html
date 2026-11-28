@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b1c">
+<title>Akhil Follow Hub — Creator Community</title>
+<style>
+:root{--bg:#090710;--panel:#151020;--panel2:#1d152b;--line:#332344;--purple:#9b5cff;--pink:#d36bff;--text:#f7f2ff;--muted:#b7a9c8;--green:#75e0b0;--yellow:#ffd37a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#321653 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0c0815ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;letter-spacing:.3px;font-size:18px}.brand span{color:var(--pink)}nav{display:flex;gap:7px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:11px;padding:10px 14px;font-weight:750;cursor:pointer;background:linear-gradient(120deg,var(--purple),#7139c7);color:white;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.secondary,.btn.secondary{background:#241a33;border:1px solid var(--line);color:var(--text)}button.ghost{background:transparent;color:var(--muted);border:1px solid transparent}button:hover,.btn:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1120px;margin:auto;padding:30px 20px 70px}.hero{padding:46px 28px;border:1px solid #523477;border-radius:25px;background:linear-gradient(125deg,#211333,#100c1b 65%,#28123b);box-shadow:0 18px 70px #0007;display:grid;grid-template-columns:1.4fr .8fr;gap:25px;align-items:center}
+.eyebrow{color:#d6a9ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:850}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:12px 0}.hero h1 em{font-style:normal;color:#c58cff}.hero p{color:var(--muted);max-width:600px}.hero-art{min-height:180px;display:grid;place-items:center;text-align:center;border:1px solid #694492;border-radius:20px;background:radial-gradient(circle,#5d2c8b 0,#28143e 45%,#130d20 75%);padding:20px}.orbit{font-size:68px;filter:drop-shadow(0 0 20px #b56cff)}.hero-art strong{display:block;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 32px}.stat,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:18px}.stat b{font-size:25px;display:block}.stat span,.muted{color:var(--muted);font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}.tab.active{background:linear-gradient(120deg,var(--purple),#7139c7);color:white}.tab{background:#1b1426;border:1px solid var(--line);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.creator{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;gap:9px}.avatar{width:43px;height:43px;border-radius:14px;background:linear-gradient(140deg,#a65cff,#4c2b78);display:grid;place-items:center;font-weight:900;font-size:18px}.creator-top{display:flex;gap:11px;align-items:center}.creator h3{margin:0;font-size:16px}.tag{display:inline-block;background:#342044;color:#d9b7ff;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:750}.creator p{margin:0;color:var(--muted);font-size:13px}.creator-actions{display:flex;gap:8px;margin-top:auto;padding-top:7px}.creator-actions>*{flex:1}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:750;color:#e8dcf5}input,select,textarea{width:100%;border:1px solid #463354;background:#0f0b17;color:var(--text);padding:12px;border-radius:10px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff25}textarea{min-height:85px;resize:vertical}.hint{font-size:11px;color:var(--muted)}
+.notice{border:1px solid #60437c;background:#21152f;border-radius:12px;padding:12px 14px;color:#d9c9e8;font-size:13px;margin:12px 0}.success{color:var(--green)}.warning{color:var(--yellow)}
+.hidden{display:none!important}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #49365c;border-radius:14px;grid-column:1/-1}
+.match-row,.admin-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px;border-bottom:1px solid var(--line)}.match-row:last-child,.admin-row:last-child{border:0}.match-meta{min-width:0}.match-meta strong{display:block}.match-meta small{color:var(--muted)}
+.status{font-size:11px;border-radius:20px;padding:4px 8px;background:#342044;color:#dcbaff;white-space:nowrap}.status.done{background:#153629;color:var(--green)}.status.pending{background:#45331a;color:var(--yellow)}
+footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:var(--muted);font-size:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#241a33;border:1px solid #65458a;padding:11px 16px;border-radius:12px;z-index:20;box-shadow:0 8px 30px #0009}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 22px}.hero-art{min-height:130px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:21px}.nav{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.match-row,.admin-row{align-items:flex-start;flex-direction:column}.match-row button,.admin-row button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">AKHIL <span>FOLLOW HUB</span></div><nav>
+<button class="tab active" data-view="home">Home</button><button class="tab" data-view="register">Register</button><button class="tab" data-view="creators">Creators</button><button class="tab" data-view="matches">My shoutouts</button><button class="tab" data-view="admin">Admin</button>
+</nav></div></header>
+<main>
+<section id="home" class="view">
+ <div class="hero"><div><div class="eyebrow">A free creator community</div><h1>Grow together.<br><em>Support together.</em></h1><p>Meet creators, discover new audiences and exchange genuine shoutouts — voluntarily, respectfully and without fake followers.</p><button onclick="showView('register')">Join the community →</button></div><div class="hero-art"><div><div class="orbit">✦</div><strong>REAL CREATORS</strong><span class="muted">Real connections · Free community</span></div></div></div>
+ <div class="stats"><div class="stat"><b id="statCreators">0</b><span>Creators joined</span></div><div class="stat"><b id="statMatches">0</b><span>Shoutout requests</span></div><div class="stat"><b id="statDone">0</b><span>Completed exchanges</span></div></div>
+ <div class="section-head"><div><h2>How it works</h2><p>Simple, creator-led shoutout exchanges.</p></div></div>
+ <div class="grid"><div class="card"><div class="avatar">01</div><h3>Register</h3><p class="muted">Create a public creator card with your username and content category.</p></div><div class="card"><div class="avatar">02</div><h3>Find a match</h3><p class="muted">Browse creators and send a voluntary shoutout request.</p></div><div class="card"><div class="avatar">03</div><h3>Share & confirm</h3><p class="muted">Agree on the details, post your shoutouts and mark the exchange complete.</p></div></div>
+ <div class="notice">Akhil Follow Hub is an independent creator community and is not affiliated with Instagram or Meta. No follower counts or results are guaranteed.</div>
+</section>
+<section id="register" class="view hidden">
+ <div class="section-head"><div><h2>Creator registration</h2><p>Make a profile so other creators can discover you.</p></div></div>
+ <div class="card"><form id="creatorForm" class="form-grid">
+  <div class="field"><label for="displayName">Display name *</label><input id="displayName" maxlength="40" required placeholder="Your creator name"></div>
+  <div class="field"><label for="handle">Instagram username *</label><input id="handle" maxlength="30" required placeholder="@yourusername"></div>
+  <div class="field"><label for="profileUrl">Instagram profile link *</label><input id="profileUrl" type="url" required placeholder="https://www.instagram.com/yourusername/"></div>
+  <div class="field"><label for="category">Content category *</label><select id="category" required><option value="">Choose a category</option><option>Comedy</option><option>Gaming</option><option>Cars & Auto</option><option>Education</option><option>Entertainment</option><option>Art & Design</option><option>Fashion & Lifestyle</option><option>Other</option></select></div>
+  <div class="field"><label for="shoutoutType">Preferred shoutout</label><select id="shoutoutType"><option>Instagram Story</option><option>Reel collaboration</option><option>Post mention</option><option>Open to any</option></select></div>
+  <div class="field"><label for="contact">Public contact (optional)</label><input id="contact" maxlength="70" placeholder="Optional public email or contact handle"></div>
+  <div class="field full"><label for="bio">Short creator bio</label><textarea id="bio" maxlength="180" placeholder="What do you create? (Max 180 characters)"></textarea></div>
+  <div class="field full"><label><input id="consent" type="checkbox" required style="width:auto;margin-right:7px">I agree to voluntary shoutout exchanges and understand my profile details will be visible to visitors of this demo site.</label><span class="hint">Never enter your Instagram password, login code or private account details.</span></div>
+  <div class="field full"><button type="submit">Create my creator profile</button></div>
+ </form></div>
+</section>
+<section id="creators" class="view hidden">
+ <div class="section-head"><div><h2>Discover creators</h2><p>Find creators and send a shoutout request.</p></div></div>
+ <div class="form-grid" style="margin-bottom:15px">
+  <div class="field"><label for="currentProfile">Your creator profile (for sending requests)</label><select id="currentProfile"><option value="">Choose your profile first</option></select></div>
+  <div class="field"><label for="searchCreators">Search creators</label><input id="searchCreators" placeholder="Try gaming or @username"></div>
+ </div>
+ <div id="creatorList" class="grid"></div>
+</section>
+<section id="matches" class="view hidden">
+ <div class="section-head"><div><h2>Shoutout matching</h2><p>Requests you've sent and exchanges you've agreed to.</p></div></div>
+ <div class="card"><div id="matchList"></div></div>
+</section>
+<section id="admin" class="view hidden">
+ <div class="section-head"><div><h2>Admin dashboard</h2><p>Local demo controls for reviewing community activity.</p></div></div>
+ <div class="notice warning"><strong>Demo only:</strong> this dashboard has no real login or server-side access control. Anyone who can use this browser can open it. Do not publish this version with real personal data or treat it as a secure admin system.</div>
+ <div class="stats"><div class="stat"><b id="adminCreators">0</b><span>Total creators</span></div><div class="stat"><b id="adminPending">0</b><span>Pending requests</span></div><div class="stat"><b id="adminDone">0</b><span>Completed</span></div></div>
+ <div class="card"><h3>Creator directory</h3><div id="adminCreatorList"></div></div>
+ <div class="card" style="margin-top:14px"><h3>Shoutout activity</h3><div id="adminMatchList"></div></div>
+ <div style="margin-top:15px;display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" id="exportBtn">Export data (JSON)</button><button class="secondary" id="resetBtn">Reset demo data</button></div>
+</section>
+</main>
+<footer>© <span id="year"></span> Akhil Follow Hub · Free creator community · Not affiliated with Instagram / Meta</footer>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const KEY='akhilFollowHubDemo_v1';
+let data=loadData();
+function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{creators:[],matches:[]}}catch(e){return{creators:[],matches:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2600)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='creators')renderCreators();if(id==='matches')renderMatches();if(id==='admin')renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function initials(name){return esc((name.trim()[0]||'C').toUpperCase())}
+function creatorCard(c){return `<article class="creator"><div class="creator-top"><div class="avatar">${initials(c.name)}</div><div><h3>${esc(c.name)}</h3><span class="muted">${esc(c.handle)}</span></div></div><div><span class="tag">${esc(c.category)}</span> <span class="tag">${esc(c.shoutoutType)}</span></div><p>${esc(c.bio||'Creator on Akhil Follow Hub.')}</p><div class="creator-actions"><a class="btn secondary" href="${esc(c.profileUrl)}" target="_blank" rel="noopener noreferrer">View profile ↗</a><button onclick="requestMatch('${c.id}')">Request shoutout</button></div></article>`}
+function renderCreators(){const q=(document.getElementById('searchCreators')?.value||'').toLowerCase();const picker=document.getElementById('currentProfile');if(picker){const old=picker.value;picker.innerHTML='<option value="">Choose your profile first</option>'+data.creators.map(c=>`<option value="${c.id}">${esc(c.name)} (${esc(c.handle)})</option>`).join('');if(data.creators.some(c=>c.id===old))picker.value=old;}const list=data.creators.filter(c=>(c.name+' '+c.handle+' '+c.category).toLowerCase().includes(q));document.getElementById('creatorList').innerHTML=list.length?list.map(creatorCard).join(''):'<div class="empty">No creators found yet. Be the first to register!</div>'}
+document.getElementById('searchCreators').addEventListener('input',renderCreators);
+document.getElementById('creatorForm').addEventListener('submit',e=>{e.preventDefault();const handle=document.getElementById('handle').value.trim().replace(/^@/,'');const profileUrl=document.getElementById('profileUrl').value.trim();let parsed;try{parsed=new URL(profileUrl)}catch{toast('Please enter a valid Instagram profile link.');return}if(!['instagram.com','www.instagram.com'].includes(parsed.hostname)){toast('Use an instagram.com profile link.');return}if(data.creators.some(c=>c.handle.toLowerCase()===('@'+handle).toLowerCase())){toast('That username is already registered in this browser.');return}
+const c={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name:document.getElementById('displayName').value.trim(),handle:'@'+handle,profileUrl,category:document.getElementById('category').value,shoutoutType:document.getElementById('shoutoutType').value,contact:document.getElementById('contact').value.trim(),bio:document.getElementById('bio').value.trim(),createdAt:new Date().toISOString()};
+data.creators.push(c);save();e.target.reset();showView('creators');document.getElementById('currentProfile').value=c.id;toast('Your demo creator profile was created!')});
+function requestMatch(id){const target=data.creators.find(c=>c.id===id);if(!target)return;const requester=data.creators.find(c=>c.id===document.getElementById('currentProfile')?.value);if(!requester){toast('Choose your own creator profile above before sending a request.');return}if(requester.id===target.id){toast('You cannot request a shoutout from your own profile.');return}if(data.matches.some(m=>m.from===requester.id&&m.to===target.id&&m.status!=='declined')){toast('You already have a request with this creator.');return}
+data.matches.push({id:String(Date.now()),from:requester.id,to:target.id,status:'pending',createdAt:new Date().toISOString()});save();toast('Shoutout request added to this browser demo.')}
+function person(id){return data.creators.find(c=>c.id===id)}
+function renderMatches(){const el=document.getElementById('matchList');if(!data.matches.length){el.innerHTML='<div class="empty">No shoutout requests yet. Discover creators to get started.</div>';return}
+el.innerHTML=data.matches.map(m=>{const a=person(m.from),b=person(m.to);return `<div class="match-row"><div class="match-meta"><strong>${esc(a?.handle||'Unknown')} ↔ ${esc(b?.handle||'Unknown')}</strong><small>${new Date(m.createdAt).toLocaleDateString()} · ${esc(a?.category||'Creator')} / ${esc(b?.category||'Creator')}</small></div><span class="status ${m.status==='completed'?'done':m.status==='pending'?'pending':''}">${esc(m.status)}</span><div style="display:flex;gap:7px;flex-wrap:wrap">${m.status==='pending'?`<button class="secondary" onclick="setStatus('${m.id}','accepted')">Agree</button><button class="secondary" onclick="setStatus('${m.id}','declined')">Decline</button>`:''}${m.status==='accepted'?`<button onclick="setStatus('${m.id}','completed')">Mark completed</button>`:''}</div></div>`}).join('')}
+function setStatus(id,status){const m=data.matches.find(x=>x.id===id);if(!m)return;m.status=status;save();toast('Request updated: '+status+'.')}
+function renderAdmin(){document.getElementById('adminCreators').textContent=data.creators.length;document.getElementById('adminPending').textContent=data.matches.filter(m=>m.status==='pending').length;document.getElementById('adminDone').textContent=data.matches.filter(m=>m.status==='completed').length;
+document.getElementById('adminCreatorList').innerHTML=data.creators.length?data.creators.map(c=>`<div class="admin-row"><div class="match-meta"><strong>${esc(c.name)} · ${esc(c.handle)}</strong><small>${esc(c.category)} · joined ${new Date(c.createdAt).toLocaleDateString()}</small></div><button class="secondary" onclick="deleteCreator('${c.id}')">Remove</button></div>`).join(''):'<div class="empty">No creators registered.</div>';
+document.getElementById('adminMatchList').innerHTML=data.matches.length?data.matches.map(m=>`<div class="admin-row"><div class="match-meta"><strong>${esc(person(m.from)?.handle||'Unknown')} → ${esc(person(m.to)?.handle||'Unknown')}</strong><small>${new Date(m.createdAt).toLocaleString()}</small></div><span class="status ${m.status==='completed'?'done':''}">${esc(m.status)}</span></div>`).join(''):'<div class="empty">No shoutout activity.</div>'}
+function deleteCreator(id){if(!confirm('Remove this creator and their shoutout requests from this browser?'))return;data.creators=data.creators.filter(c=>c.id!==id);data.matches=data.matches.filter(m=>m.from!==id&&m.to!==id);save();toast('Creator removed from local demo.')}
+document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='akhil-follow-hub-demo-data.json';a.click();URL.revokeObjectURL(a.href)});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(!confirm('Permanently clear all demo data stored in this browser?'))return;data={creators:[],matches:[]};save();toast('Demo data cleared.')});
+function renderAll(){document.getElementById('statCreators').textContent=data.creators.length;document.getElementById('statMatches').textContent=data.matches.length;document.getElementById('statDone').textContent=data.matches.filter(m=>m.status==='completed').length;if(!document.getElementById('creators').classList.contains('hidden'))renderCreators();if(!document.getElementById('matches').classList.contains('hidden'))renderMatches();if(!document.getElementById('admin').classList.contains('hidden'))renderAdmin()}
+document.getElementById('year').textContent=new Date().getFullYear();renderAll();
+</script>
+</body>
+</html>
